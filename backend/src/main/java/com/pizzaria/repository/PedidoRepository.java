@@ -1,0 +1,12 @@
+package com.pizzaria.repository;
+
+import com.pizzaria.entity.Pedido;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface PedidoRepository extends JpaRepository<Pedido, Long> {
+    @EntityGraph(attributePaths = {"itens", "itens.produto"})
+    List<Pedido> findByUsuarioIdOrderByDataCriacaoDesc(Long usuarioId);
+}
